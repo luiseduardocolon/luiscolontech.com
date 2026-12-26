@@ -1,6 +1,6 @@
 # Launch checklist
 
-The domain keeps redirecting to the previous CV until step 4, so nothing goes dark.
+**Done on Dec 26, 2026.** Kept as a record, and for setting the site up again somewhere else.
 
 1. **Merge the pull request.** The build runs; the deploy is skipped while the repo is private.
 2. **Make the repo public.** *Settings → General → Danger Zone → Change visibility.*
@@ -13,7 +13,7 @@ The domain keeps redirecting to the previous CV until step 4, so nothing goes da
      [`dns/records.yaml`](../dns/records.yaml), all **DNS only** (grey cloud).
 5. **Turn on HTTPS.** Back in *Settings → Pages*, wait for "DNS check successful", then tick
    *Enforce HTTPS*. The certificate can take up to an hour.
-6. **Protect `main`.** *Settings → Rules → Rulesets*: require a pull request and the `build`
+6. **Protect `main`.** *Settings → Rulesets*: require a pull request and the `build`
    check, and block force pushes.
 
 After launch:

@@ -6,8 +6,9 @@ linkedin = "https://www.linkedin.com/in/elecee"
 github = "https://github.com/luiseduardocolon"
 substack = "https://audioheavy.substack.com"
 audioheavy = "https://audioheavy.com"
-# Cloudflare Web Analytics token for luiscolontech.com. Empty means no script is added.
-analytics_token = ""
+# Cloudflare Web Analytics token for luiscolontech.com. It shows in every page's HTML, so it
+# isn't a secret. Empty means no script is added.
+analytics_token = "2c8514d140d44d5ba5b29ffc152d15e3" # gitleaks:allow
 
 # One entry per version. The first is the front page. The others are left out of
 # the menu, the sitemap and search engines, for links in applications.
