@@ -1,5 +1,6 @@
 import json
 import re
+import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -95,3 +96,10 @@ def test_only_the_front_page_is_indexed(dist):
 def test_console_shows_the_real_command(dist):
     home = (dist / "index.html").read_text(encoding="utf-8")
     assert "curl -L luiscolontech.com/cv.json" in home
+
+
+def test_every_page_has_analytics_when_a_token_is_set(dist):
+    site = tomllib.loads((ROOT / "content/site.toml").read_text(encoding="utf-8"))
+    for page in dist.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        assert html.count("data-cf-beacon") == (1 if site["analytics_token"] else 0), page

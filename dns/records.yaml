@@ -1,6 +1,5 @@
 # DNS records for luiscolontech.com, kept in Git so the zone can move between
-# providers by copying this file. This is the state after launch; until then
-# Cloudflare redirects the domain to the previous CV.
+# providers by copying this file. Live since 2026-12-26.
 # Registrar: whois.com. DNS: Cloudflare Free
 #   (augustus.ns.cloudflare.com, oaklyn.ns.cloudflare.com).
 zone: luiscolontech.com
@@ -10,5 +9,7 @@ records:
   - { name: "@",   type: A,     value: 185.199.110.153, ttl: auto, proxied: false }
   - { name: "@",   type: A,     value: 185.199.111.153, ttl: auto, proxied: false }
   - { name: "www", type: CNAME, value: luiseduardocolon.github.io., ttl: auto, proxied: false }
+  # GitHub Pages domain verification (account-level; stops other accounts claiming the domain).
+  - { name: "_github-pages-challenge-luiseduardocolon", type: TXT, value: "607983fdb38c98220dd11a27aa1ab4", ttl: auto }
 # "proxied: false" = Cloudflare "DNS only" (grey cloud), so GitHub Pages can
 # issue and renew the HTTPS certificate.
