@@ -1,0 +1,202 @@
+# Everything on the site that isn't in a resume. Facts come from content/resumes.
+url = "https://luiscolontech.com"
+name = "Luis Colón"
+email = "luiseduardocolon@me.com"
+linkedin = "https://www.linkedin.com/in/elecee"
+github = "https://github.com/luiseduardocolon"
+substack = "https://audioheavy.substack.com"
+audioheavy = "https://audioheavy.com"
+# Cloudflare Web Analytics token for luiscolontech.com. Empty means no script is added.
+analytics_token = ""
+
+# One entry per version. The first is the front page. The others are left out of
+# the menu, the sitemap and search engines, for links in applications.
+[[versions]]
+slug = ""
+resume = "devrel"
+pdf = "Luis-Colon-Developer-Relations.pdf"
+label = "Developer relations"
+headline = "I get developers to their first API call faster."
+lede = "At T-Mobile DevEdge, that wait went from days to hours, a 70% cut, while active test accounts grew from about 15 to more than 200."
+
+[[versions]]
+slug = "tpm"
+resume = "tpm"
+pdf = "Luis-Colon-Technical-Product.pdf"
+label = "Technical product management"
+headline = "I turn developer friction into product decisions."
+lede = "At T-Mobile DevEdge, active test accounts grew from about 15 to more than 200. At Fauna, beta feedback reached product and engineering every week."
+
+[[versions]]
+slug = "em"
+resume = "em"
+pdf = "Luis-Colon-Engineering-Manager.pdf"
+label = "Engineering management"
+headline = "I lead teams that build developer platforms."
+lede = "Two AWS CloudFormation teams of seven engineers, three delivery teams at TeamQuest, and a 34-person department at CDS Global."
+
+[[versions]]
+slug = "ai"
+resume = "ai"
+pdf = "Luis-Colon-Applied-AI-Architect.pdf"
+label = "Applied AI solutions architecture"
+headline = "I take teams from first API call to working integration."
+lede = "At T-Mobile DevEdge, days to a first call became hours. Now I build with the Claude API, MCP servers and local models."
+
+# Shown first in cv.json and in the console preview.
+[proof]
+time_to_first_api_call = "70% shorter, from days to hours"
+active_test_accounts = "about 15 to 200+"
+reinvent_sessions = "40+, including repeats"
+aws_blog_posts = "11, six as sole author"
+
+[[projects]]
+name = "LLM judge-enhancer"
+url = "https://github.com/luiseduardocolon/llm-judge-agent"
+summary = "Local models draft, then a cloud model scores and improves the result."
+stack = ["Python", "Ollama", "Claude API", "n8n"]
+featured = true
+
+[[projects]]
+name = "AudioHeavy"
+url = "https://github.com/luiseduardocolon/audioheavy"
+summary = "My DJ site, run like a product: mixes as data, a tested API and checks on every change."
+stack = ["Python", "FastAPI", "JavaScript", "GitHub Actions"]
+featured = true
+
+[[projects]]
+name = "This site"
+url = "https://github.com/luiseduardocolon/luiscolontech.com"
+summary = "The pages, PDFs and JSON files all build from the same Markdown resumes."
+stack = ["Python", "Jinja", "GitHub Actions"]
+
+[[talks]]
+title = "Deep Dive on AWS CloudFormation"
+event = "AWS re:Invent 2017, DEV317"
+year = 2017
+kind = "video"
+url = "https://youtu.be/01hy48R9Kr8"
+note = "Co-presented. More than 55,000 views on YouTube."
+featured = true
+
+[[talks]]
+title = "Developing Resource Providers with New AWS CloudFormation Tools"
+event = "AWS re:Invent 2019, MGT222-P"
+year = 2019
+kind = "video"
+url = "https://www.youtube.com/watch?v=MhHxEgCpCws"
+note = "How to build custom resource providers."
+featured = true
+
+[[talks]]
+title = "Beyond the Basics: Advanced Infrastructure as Code Programming on AWS"
+event = "AWS re:Invent 2018, DEV327-R1"
+year = 2018
+kind = "slides"
+url = "https://www.slideshare.net/slideshow/beyond-the-basics-advanced-infrastructure-as-code-programming-on-aws-dev327r1-aws-reinvent-2018/124827944"
+note = "Co-presented with Chuck Meyer."
+
+[[talks]]
+title = "Programming Dynamic CloudFormation Templates"
+event = "AWS re:Invent 2018"
+year = 2018
+kind = "slides"
+url = "https://speakerdeck.com/luiseduardocolon/programming-dynamic-cloudformation-templates"
+
+[[talks]]
+title = "Improve your Security Posture with AWS CloudFormation"
+event = "AWS re:Invent 2018"
+year = 2018
+kind = "slides"
+url = "https://speakerdeck.com/luiseduardocolon/improve-your-security-posture-with-aws-cloudformation"
+
+[[talks]]
+title = "Pipeline-driven CloudFormation: Authoring and Testing"
+event = "DevOps Meetup Chicago, 2019"
+year = 2019
+kind = "slides"
+url = "https://speakerdeck.com/luiseduardocolon/pipeline-driven-cloudformation"
+
+[[talks]]
+title = "Securing Serverless Apps with Infrastructure as Code Tools"
+event = "O'Reilly Velocity 2018"
+year = 2018
+kind = "slides"
+url = "https://speakerdeck.com/luiseduardocolon/securing-serverless-apps-with-infrastructure-as-code-tools"
+
+[[talks]]
+title = "Using Macros with CloudFormation (Spanish Edition)"
+event = "Spanish AWS User Group"
+kind = "slides"
+language = "es"
+url = "https://speakerdeck.com/luiseduardocolon/using-macros-with-cloudformation-spanish-edition"
+
+[[writing]]
+title = "The Open-Source Blueprint for AI Regulation"
+venue = "Substack"
+date = "2026-09-06"
+url = "https://audioheavy.substack.com/p/the-open-source-blueprint-for-ai"
+
+[[writing]]
+title = "Modernizing from PostgreSQL to Serverless with Fauna, Part 1"
+venue = "DEV"
+date = "2023-01-09"
+url = "https://dev.to/fauna/modernizing-from-postgresql-to-serverless-with-fauna-part-1-2023-update-42kj"
+
+[[writing]]
+title = "Fauna Deep Dive: Architecting a Distributed Serverless Database"
+venue = "Medium"
+date = "2022-12-15"
+url = "https://medium.com/fauna/fauna-deep-dive-architecting-a-distributed-serverless-database-a9b60acba716"
+note = "How a globally distributed, serverless database works inside."
+featured = true
+
+[[writing]]
+title = "Four Ways to Retrieve Any AWS Service Property Using AWS CloudFormation"
+venue = "AWS blog"
+date = "2020-11-13"
+coauthored = true
+url = "https://aws.amazon.com/blogs/mt/four-ways-to-retrieve-any-aws-service-property-using-aws-cloudformation-part-1"
+
+[[writing]]
+title = "Write Preventive Compliance Rules for AWS CloudFormation Templates the cfn-guard Way"
+venue = "AWS blog"
+date = "2020-08-04"
+coauthored = true
+url = "https://aws.amazon.com/blogs/mt/write-preventive-compliance-rules-for-aws-cloudformation-templates-the-cfn-guard-way/"
+note = "Co-authored for the AWS blog."
+featured = true
+
+[[writing]]
+title = "Using AWS Systems Manager Parameter Store Secure String Parameters in AWS CloudFormation Templates"
+venue = "AWS blog"
+date = "2018-10-05"
+url = "https://aws.amazon.com/blogs/mt/using-aws-systems-manager-parameter-store-secure-string-parameters-in-aws-cloudformation-templates/"
+
+[[writing]]
+title = "Analyzing Bitcoin Data: AWS CloudFormation Support for AWS Glue"
+venue = "AWS blog"
+date = "2018-01-30"
+url = "https://aws.amazon.com/blogs/mt/analyzing-bitcoin-data-aws-cloudformation-support-for-aws-glue"
+
+[[writing]]
+title = "AWS CloudFormation Guardrails: Protecting your Stacks and Ensuring Safer Updates"
+venue = "AWS blog"
+date = "2017-10-31"
+url = "https://aws.amazon.com/blogs/mt/aws-cloudformation-guardrails-protecting-your-stacks-and-ensuring-safer-updates"
+
+# Quotes and titles as they appear on Luis's previous CV page, from LinkedIn.
+[[recommendations]]
+quote = "Luis was a strong advocate for our customers and routinely exceeded the expectations of his role."
+name = "Dharmik Mehta"
+title = "Principal Product Manager at T-Mobile"
+
+[[recommendations]]
+quote = "He has the technical chops to author in-depth technical material, and also the marketing acumen to drive results."
+name = "Wyatt Wenzel"
+title = "Head of Marketing & BizOps at Spice AI"
+
+[[recommendations]]
+quote = "Luis is very good at identifying what level a customer is at and meeting them where they are."
+name = "Aaron Lima"
+title = "Principal Solution Architect at AWS"

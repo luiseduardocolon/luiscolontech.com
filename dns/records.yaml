@@ -1,0 +1,14 @@
+# DNS records for luiscolontech.com, kept in Git so the zone can move between
+# providers by copying this file. This is the state after launch; until then
+# Cloudflare redirects the domain to the previous CV.
+# Registrar: whois.com. DNS: Cloudflare Free
+#   (augustus.ns.cloudflare.com, oaklyn.ns.cloudflare.com).
+zone: luiscolontech.com
+records:
+  - { name: "@",   type: A,     value: 185.199.108.153, ttl: auto, proxied: false }
+  - { name: "@",   type: A,     value: 185.199.109.153, ttl: auto, proxied: false }
+  - { name: "@",   type: A,     value: 185.199.110.153, ttl: auto, proxied: false }
+  - { name: "@",   type: A,     value: 185.199.111.153, ttl: auto, proxied: false }
+  - { name: "www", type: CNAME, value: luiseduardocolon.github.io., ttl: auto, proxied: false }
+# "proxied: false" = Cloudflare "DNS only" (grey cloud), so GitHub Pages can
+# issue and renew the HTTPS certificate.

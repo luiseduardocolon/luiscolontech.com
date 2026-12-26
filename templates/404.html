@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block body %}
+<main class="wrap inner lost" id="main">
+<h1>404 Not Found</h1>
+<p>Nothing lives at this address. These do:</p>
+<ul class="rows">
+<li><a href="/"><span class="kind">GET</span><span class="what">/</span><span class="note">Who I am and what I’ve done</span></a></li>
+<li><a href="/talks/"><span class="kind">GET</span><span class="what">/talks/</span><span class="note">Talks, slides and articles</span></a></li>
+<li><a href="/cv.json"><span class="kind">GET</span><span class="what">/cv.json</span><span class="note">My résumé as data</span></a></li>
+</ul>
+</main>
+{% endblock %}
