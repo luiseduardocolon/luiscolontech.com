@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Luis Colón, {{ version.label | lower | replace("ai ", "AI ") }}{% endblock %}
+{% block robots %}{% if not home %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block head %}
+{% if home %}<script type="application/ld+json">{{ person }}</script>{% endif %}
+<script type="module" src="/console.js"></script>
+{% endblock %}
+{% block body %}
+<div class="hero">
+<picture>
+<source srcset="/portrait.webp" type="image/webp">
+<img class="portrait" src="/portrait.jpg" width="864" height="618" alt="Black and white portrait of Luis Colón" fetchpriority="high">
+</picture>
+<div class="wrap">
+<header class="top">
+<a class="name" href="{{ prefix }}/">Luis Colón</a>
+<nav aria-label="Main">
+<a href="#work">Work</a>
+<a href="#roles">Roles</a>
+<a href="{{ prefix }}/{{ version.pdf }}">Résumé</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<div class="pitch" id="main">
+<h1>{{ version.headline }}</h1>
+<p>{{ version.lede }}</p>
+</div>
+<section class="console" id="console" aria-label="Try the API">
+<div class="cmd">
+<code><span class="ps" aria-hidden="true">$</span> <span id="cmd">curl -L luiscolontech.com{{ prefix }}/cv.json</span></code>
+<button type="button" id="run" hidden>Run request</button>
+</div>
+<div class="files">
+<a href="{{ prefix }}/cv.json" aria-current="true">cv.json</a>
+<a href="/talks.json">talks.json</a>
+<a href="/projects.json">projects.json</a>
+<a href="{{ '/llms.txt' if home else prefix ~ '/resume.md' }}">{{ 'llms.txt' if home else 'resume.md' }}</a>
+</div>
+<div class="reply">
+<div class="out">
+<p id="status" role="status">Preview. Run the request for the whole file.</p>
+<section class="scroll" tabindex="0" aria-label="Response"><pre id="body">{{ preview }}</pre></section>
+</div>
+<div class="about">
+<p><strong>Real endpoints.</strong> Every file here is live and builds from the same source as the résumé PDF.</p>
+{% if home %}
+<p><strong>Reading with an AI tool?</strong> Point it at <a href="/llms.txt">llms.txt</a> for the plain facts.</p>
+{% endif %}
+<p><a href="{{ prefix }}/{{ version.pdf }}">Download the résumé PDF</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<main class="wrap">
+<section id="work">
+<h2>Selected work</h2>
+<ul class="rows">
+{% for item in featured %}
+<li><a href="{{ item.url }}"><span class="kind">{{ item.kind }}</span><span class="what">{{ item.title }}</span><span class="note">{{ item.note }}</span></a></li>
+{% endfor %}
+</ul>
+<p class="more"><a href="/talks/">All talks and writing</a></p>
+</section>
+<section id="roles">
+<h2>Roles</h2>
+{% for role in resume.roles %}
+{% set show = 3 if loop.index <= 3 else 1 %}
+<article class="role">
+<header>
+<h3>{{ role.company }}</h3>
+<p>{{ role.title }}</p>
+<p>{{ role.years }}</p>
+</header>
+<div>
+<ul>
+{% for point in role.points[:show] %}
+<li>{{ point | md }}</li>
+{% endfor %}
+</ul>
+{% if role.points | length > show %}
+{% set left = role.points | length - show %}
+<details>
+<summary>{{ left }} more {{ "result" if left == 1 else "results" }}</summary>
+<ul>
+{% for point in role.points[show:] %}
+<li>{{ point | md }}</li>
+{% endfor %}
+</ul>
+</details>
+{% endif %}
+</div>
+</article>
+{% endfor %}
+<p class="earlier">{{ resume.earlier }}</p>
+</section>
+<section id="skills">
+<h2>What I work with</h2>
+<dl class="skills">
+{% for name, text in resume.skills %}
+<div><dt>{{ name }}</dt><dd>{{ text }}</dd></div>
+{% endfor %}
+</dl>
+</section>
+<section id="recommendations">
+<h2>What colleagues say</h2>
+<div class="quotes">
+{% for r in site.recommendations %}
+<figure>
+<blockquote>{{ r.quote }}</blockquote>
+<figcaption><strong>{{ r.name }}</strong><br>{{ r.title }}</figcaption>
+</figure>
+{% endfor %}
+</div>
+</section>
+<section id="education">
+<h2>Education and training</h2>
+<ul class="plain">
+{% for line in resume.education %}
+<li>{{ line | replace(" | ", ", ") | md }}</li>
+{% endfor %}
+</ul>
+</section>
+</main>
+{% endblock %}

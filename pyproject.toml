@@ -1,0 +1,19 @@
+[project]
+name = "luiscolontech-site"
+version = "1.0.0"
+description = "Static site generator for luiscolontech.com"
+requires-python = ">=3.12"
+dependencies = ["jinja2>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "pypdf>=5", "jsonschema>=4"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

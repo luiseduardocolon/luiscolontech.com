@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Talks and writing by Luis Colón{% endblock %}
+{% block description %}Conference talks, slides and articles by Luis Colón on AWS CloudFormation, infrastructure as code, serverless databases and AI.{% endblock %}
+{% block canonical %}/talks/{% endblock %}
+{% block body %}
+<div class="wrap">
+<header class="top">
+<a class="name" href="/">Luis Colón</a>
+<nav aria-label="Main">
+<a href="/#work">Work</a>
+<a href="/#roles">Roles</a>
+<a href="/{{ version.pdf }}">Résumé</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+</div>
+<main class="wrap inner" id="main">
+<h1>Talks and writing</h1>
+<section>
+<h2>Talks</h2>
+<ul class="rows">
+{% for t in site.talks %}
+<li><a href="{{ t.url }}"><span class="kind">{{ t.kind | capitalize }}</span><span class="what">{{ t.title }}</span><span class="note">{{ t.event }}{% if t.note is defined %}. {{ t.note }}{% endif %}</span></a></li>
+{% endfor %}
+</ul>
+</section>
+<section>
+<h2>Writing</h2>
+<ul class="rows">
+{% for w in site.writing %}
+<li><a href="{{ w.url }}"><span class="kind">{{ w.date[:4] }}</span><span class="what">{{ w.title }}</span><span class="note">{{ w.venue }}{% if w.coauthored is defined %}, co-authored{% endif %}</span></a></li>
+{% endfor %}
+</ul>
+</section>
+</main>
+{% endblock %}
